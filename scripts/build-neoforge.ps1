@@ -23,6 +23,7 @@ $matrix26 = [ordered]@{
     # propagated to the anonymous subclass HolderSet.emptyNamed returns), before any mod source is
     # compiled. MDG 2.0.147 builds it clean -- bumped in NeoForge/26/gradle.properties.
     '26.3' = @{ mc='26.3';   neo='26.3.0.6-beta';  mcRange='[26.3,26.4)'; neoRange='[26.3.0-alpha,)' }
+    '26.4' = @{ mc='26.4';   neo='26.4.0.0-beta';  mcRange='[26.4,26.5)'; neoRange='[26.4.0-alpha,)' }
 }
 $keys26 = if ($Only) { @($matrix26.Keys) | Where-Object { $Only -contains $_ } } else { @($matrix26.Keys) }
 if (-not $keys26) { throw "no matching 26.X target in: $($Only -join ', ')" }

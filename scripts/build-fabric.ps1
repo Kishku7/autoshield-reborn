@@ -16,9 +16,8 @@ $matrix26 = [ordered]@{
   # 26.3 went STABLE 2026-09-15: the snapshot-exclusive window is gone, replaced by the ordinary
   # closed prerelease-inclusive range. pack_format comes from compat.resource_format() (97).
   '26.3' = @{ mc='26.3';   api='0.161.0+26.3';   loader='0.19.5'; lo='26.3-'; hi='26.4';           modmenu='21.0.0-beta.1' }
-  # 26.4 is still in pre-release: exclusive single-build window; pack_format comes from compat.resource_format().
-  # ModMenu has no 26.4 build yet; compile against the 26.3 one.
-  '26.4' = @{ mc='26.4-pre-1'; api='0.167.1+26.4'; loader='0.19.5'; lo='26.4-pre.1'; hi='26.4-pre.2'; modmenu='21.0.0-beta.1'; modver='1.4.0' }
+# 26.4 release: closed prerelease-inclusive range; pack_format 104 from 26.4's own version.json.
+  '26.4' = @{ mc='26.4'; api='0.169.2+26.4'; loader='0.19.5'; lo='26.4-'; hi='26.5'; modmenu='21.0.0-beta.1'; modver='1.5.0' }
 }
 
 function Copy-Jar($cell, $label) {

@@ -199,7 +199,7 @@ def resource_format(mcver):
     A plain int > 81 FATALs the NeoForge dedicated-server datapack load, and the pre-26
     "supported_formats" shape is rejected outright. Values are the resource major read out
     of each line's SharedConstants, read out of the MC build itself:
-    26.1 -> 84, 26.2 -> 88, 26.3 -> 97.
+    26.1 -> 84, 26.2 -> 88, 26.3 -> 97, 26.4 -> 104.
 
     Do NOT extrapolate this number. The 26.3 line moved it on nearly every build -- 89, 90, 91, 92,
     93, 94, 95 across snapshots 1-7 -- and then jumped TWO at 26.3-pre-1, skipping 96 entirely, to
@@ -210,7 +210,7 @@ def resource_format(mcver):
     if v[0] < 26:
         return None
     line = v[1] if len(v) > 1 else 0
-    return {1: 84, 2: 88, 3: 97}.get(line, 97)
+    return {1: 84, 2: 88, 3: 97, 4: 104}[line]
 
 
 _MIXIN_HEAD = "package com.kishku7.autoshieldreborn.mixin;\n\nimport com.kishku7.autoshieldreborn.ASRConfig;\n\n"
