@@ -4,6 +4,12 @@ All notable changes to Auto-Shield Reborn are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jars are suffixed with the Minecraft version.
 Versioning policy is universal across all Kishku7 mods and is deliberately NOT restated here.
 
+## [1.5.1] - 2026-12-10 (26.4 cells)
+
+### Fixed
+- **Minecraft 26.4: the game crashed when a player holding a shield was hit** (ClassCastException in
+  `applyItemBlocking`). 26.4 changed that method's return type. Fabric and NeoForge. Reported as mod_support #58.
+
 ## [1.5.0] - 2026-12-08 (26.4 cells)
 
 ### Added

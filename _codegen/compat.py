@@ -240,11 +240,19 @@ def _mixin_imports(mcver):
         lines.append("import net.minecraft.world.item.ShieldItem;")
     lines.append("import net.minecraft.world.phys.Vec3;")
     lines.append("")
+    if blocking_returns_optional(mcver):
+        lines.insert(0, "import java.util.Optional;\n")
     lines.append("import org.spongepowered.asm.mixin.Mixin;")
     lines.append("import org.spongepowered.asm.mixin.injection.At;")
     lines.append("import org.spongepowered.asm.mixin.injection.Inject;")
     lines.append("import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;")
     return "\n".join(lines)
+
+
+def blocking_returns_optional(mcver):
+    """26.4 changed LivingEntity.applyItemBlocking from float to Optional<Float> (present = blocked).
+    The mixin generic is erased, so a bare float compiles and then throws ClassCastException in game."""
+    return _parse(mcver) >= (26, 4, 0)
 
 
 def _mixin_view_block(mcver):
@@ -272,6 +280,8 @@ def _mixin_durability_block(mcver):
 def _mixin_feedback_and_end(mcver):
     lvl = _mixin_level_ref(mcver)
     ret = "cir.setReturnValue(damage);" if is_component(mcver) else "cir.setReturnValue(false);"
+    if blocking_returns_optional(mcver):
+        ret = "cir.setReturnValue(Optional.of(damage));"
     return (
         "        // Auto-block: fully negate the damage with feedback and the configured durability cost.\n"
         "        ItemStack shield = player.getItemInHand(hand);\n"
@@ -327,7 +337,8 @@ def mixin_source(mcver, loader=None):
 
     if is_component(mcver):
         out.append('    @Inject(method = "applyItemBlocking", at = @At("HEAD"), cancellable = true)\n')
-        out.append("    private void asr$autoBlock(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Float> cir) {\n")
+        out.append("    private void asr$autoBlock(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<%s> cir) {\n"
+                   % ("Optional<Float>" if blocking_returns_optional(mcver) else "Float"))
         out.append("        LivingEntity self = (LivingEntity) (Object) this;\n")
         out.append("        if (damage <= 0.0F || !(self instanceof Player player)) {\n            return;\n        }\n")
         out.append("        // If the player is genuinely raising a shield, let vanilla handle it normally.\n")

@@ -17,7 +17,7 @@ $matrix26 = [ordered]@{
   # closed prerelease-inclusive range. pack_format comes from compat.resource_format() (97).
   '26.3' = @{ mc='26.3';   api='0.161.0+26.3';   loader='0.19.5'; lo='26.3-'; hi='26.4';           modmenu='21.0.0-beta.1' }
 # 26.4 release: closed prerelease-inclusive range; pack_format 104 from 26.4's own version.json.
-  '26.4' = @{ mc='26.4'; api='0.169.2+26.4'; loader='0.19.5'; lo='26.4-'; hi='26.5'; modmenu='21.0.0-beta.1'; modver='1.5.0' }
+  '26.4' = @{ mc='26.4'; api='0.169.2+26.4'; loader='0.19.5'; lo='26.4-'; hi='26.5'; modmenu='21.0.0-beta.1'; modver='1.5.1' }
 }
 
 function Copy-Jar($cell, $label) {
